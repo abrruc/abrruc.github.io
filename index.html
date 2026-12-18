@@ -97,7 +97,7 @@ nav .c{flex:none;background:var(--acc);color:#fff;text-decoration:none;padding:9
 <div>
 <p class="note" style="margin:0 0 8px">hey, thanks for stopping by</p>
 <h1 class="chars" id="h1">I'm Ruchit Abrol.</h1>
-<p class="r">I plan systems, build the tools that run them, and model what they're worth. These days it's mostly <span class="rot" id="rot"><span class="tr"><span>product</span><span>program</span><span>strategy</span><span>operations</span><span>finance</span><span>product</span></span></span>.</p>
+<p class="r">I plan systems, build the tools that run them, and model what they're worth. These days it's mostly <span class="rot" id="rot"><span class="tr"><span>product</span><span>finance</span><span>product</span></span></span>.</p>
 <p class="m">I'm an Associate Program Manager on the Network Operations team at MoveInSync in Bengaluru. I build the internal tools our finance team runs on, plan transport networks that have to work for clients, vendors and drivers at the same time, and write the PRDs that turn those plans into software. I graduated from BITS Pilani in 2026 (Mechanical Engineering, Minor in Finance) and I'm sitting CFA Level 1 in February 2027.</p>
 <div class="stats">
 <div><strong data-n="5.4" data-s="L">0</strong><span>trips a month checked by Abacus, across 63 clients</span></div>
@@ -210,6 +210,22 @@ nav .c{flex:none;background:var(--acc);color:#fff;text-decoration:none;padding:9
 </div></section>
 
 <style>
+#how .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:26px}
+#how .rows div{border-top:3px solid var(--acc);padding-top:14px}
+#how .rows b{display:block;font:800 21px/1.2 "Schibsted Grotesk",sans-serif;margin-bottom:8px}
+#how .rows p{color:var(--mute);font-size:15.5px}
+@media(max-width:760px){#how .rows{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="wrap">
+<h2 class="split">Where I do my best work</h2>
+<div class="rows rv">
+<div><b>Results I can see</b><p>I like work where effort shows up in the numbers within weeks, even when the numbers say I was wrong. Abacus and Accrue started as manual checks and are now tools finance opens every cycle.</p></div>
+<div><b>Teams that explain and listen</b><p>I do my sharpest thinking where people share the why behind a decision and push back openly. Give me the context and I move fast.</p></div>
+<div><b>Room to own the call</b><p>Hand me a messy problem with a clear goal. I'll structure it, model the options, make the call and stand behind it.</p></div>
+</div>
+</div></section>
+
+<style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px)}
 .list{display:grid;gap:14px;margin-top:22px}
 .list div{border-left:3px solid var(--acc);padding-left:14px}
@@ -260,7 +276,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
 </style>
 <section class="band rv" id="contact"><div class="wrap">
 <h2 class="split">Your move.</h2>
-<p style="margin-top:14px">Hiring for product, program, strategy, a founder's office or finance? I'd love to hear about it.</p>
+<p style="margin-top:14px">Hiring for product or finance? I'm also open to program, strategy and founder's office roles. I'm based in Bengaluru and happy to relocate within India.</p>
 <p>abrolruchit@gmail.com &nbsp;/&nbsp; +91 97855 50037</p>
 <div class="links"><a href="mailto:abrolruchit@gmail.com">Email me</a><a href="https://www.linkedin.com/in/abrolruchit/">LinkedIn</a><a href="https://burnt-anglerfish-e16.notion.site/24cb5b4915d780a2b7dccc98720efe80">Full case studies on Notion</a></div>
 </div><span class="big" aria-hidden="true">&#9822;</span></section>
@@ -510,13 +526,13 @@ link:NO+'29ab5b4915d780f59feae9bed2925e6e',cta:'Read the full case on Notion'}];
 const PJ=[
 ['plum','Product','Plum Insurance','Why patients cancel','I traced 14% cancellations and 5% no-shows in the consultation funnel back to their causes, then proposed five levers projected to bring no-shows down to 1%.','2deb5b4915d78084bcb0c5ea171cb6cc'],
 ['sobriety','Product','Driver sobriety checks','Designing the rollout','A risk-scored check before each trip is assigned, enforcement that tightens by tier, and a four-phase rollout where each phase opens only once check completion reaches 95%.','2fab5b4915d780b0914bd622dd5304d1'],
-['genai','Strategy','GenAI in financial services','A roadmap and a risk framework','An integration strategy and risk framework for financial services, with a 12 to 18 month roadmap that ranks 10+ use cases.','261b5b4915d7803783c5c3de03848d65'],
-['madras','Strategy','Madras Cafe at airports','Go-to-market','Should a South Indian cafe chain open at Indian airports, and if so, how? A market-entry and go-to-market assessment.','254b5b4915d780ac8165e03a76513bbc'],
-['fmcg','Strategy',"India's FMCG market",'Market study',"How big India's FMCG market is, how it splits into segments, and the forces reshaping it.",'254b5b4915d780108cb2dde860905234'],
 ['bpcl','Finance','Valuing BPCL','DCF, DDM and CAPM','A DCF with depreciation and tax treatment, CAPM using Nifty returns since 2000, and a library of key ratios, all applied to BPCL.','254b5b4915d78079b92de1d411f56cd3'],
 ['deriv','Finance','Derivatives models','Pricing and payoffs',"Forward and futures pricing with continuous compounding, plus option payoffs, for the Derivatives & Risk Management course I was a TA for.",'264b5b4915d78054adc3cde287e7ac78'],
 ['markowitz','Finance','Markowitz frontier','Portfolio risk','Five NIFTY stocks combined into 20+ portfolios and compared on risk, return and Sharpe ratio.','24db5b4915d781fbbffcea1038bb4d02'],
 ['mthl','Finance','Mumbai Trans Harbour Link','Project finance','How a mega infrastructure project was financed and contracted.','254b5b4915d7809184f0fb223ccb9777'],
+['genai','Strategy','GenAI in financial services','A roadmap and a risk framework','An integration strategy and risk framework for financial services, with a 12 to 18 month roadmap that ranks 10+ use cases.','261b5b4915d7803783c5c3de03848d65'],
+['madras','Strategy','Madras Cafe at airports','Go-to-market','Should a South Indian cafe chain open at Indian airports, and if so, how? A market-entry and go-to-market assessment.','254b5b4915d780ac8165e03a76513bbc'],
+['fmcg','Strategy',"India's FMCG market",'Market study',"How big India's FMCG market is, how it splits into segments, and the forces reshaping it.",'254b5b4915d780108cb2dde860905234'],
 ['godrej','Operations','Godrej supply chain','Manufacturing operations','A study of how manufacturing and the supply chain could be optimised.','254b5b4915d780db9060f1cc65006785']];
 
 /* ======================= WINDOW ======================= */
