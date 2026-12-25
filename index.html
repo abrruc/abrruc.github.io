@@ -306,7 +306,7 @@ p.cap{font-size:13px;opacity:.8}
 <a href="cv/Ruchit_Abrol_CV_Operations.pdf" target="_blank" rel="noopener">operations</a>
 <a href="cv/Ruchit_Abrol_CV_Finance.pdf" target="_blank" rel="noopener">finance</a>
 <a href="cv/Ruchit_Abrol_CV_Program.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">program</a></span></span> teams.</p>
-<p class="bio">Associate Program Manager at MoveInSync in Bengaluru. BITS Pilani '26, Mechanical with a Minor in Finance. CFA Level 1 in February 2027. Off the clock: chess, a camera and stand-up bits.</p>
+<p class="bio">Associate Program Manager at MoveInSync in Bengaluru. BITS Pilani '26, Mechanical with a Minor in Finance. Off the clock: chess, a camera and stand-up bits.</p>
 <div class="acts">
 <button class="pill solid" type="button" data-intro>&#9654;&nbsp; Watch my 2-minute intro</button>
 <a class="pill" href="#stories">Or scroll the work &darr;</a>
@@ -737,10 +737,20 @@ for(let k=0;k<4;k++)s+=`<rect x="-7" y="-7" width="14" height="14" rx="3" fill="
 s+=T(50,40,'Where manufacturing and the supply chain can run leaner','font-weight="600"');
 return {html:svgW('Goods move from supplier to plant to warehouse to retail',s)}};
 
+VIS.dcf=()=>({html:svgW('Delhivery fair value of 282 rupees against a 459 rupee share price',
+`${T(20,30,'Delhivery, value per share','font-weight="600"')}${T(20,80,'DCF fair value Rs282')}${grow(20,90,258,30,'var(--acc)',.2)}${T(20,160,'Share price Rs459')}${grow(20,170,420,30,'#c2412d',.8)}${fadeT(20,238,'Call: SELL, 39% downside (24 Dec 2026)',1.8,'font-weight="600"')}`)});
+VIS.merger=()=>({html:svgW('Merger model: EPS accretion of minus 94 percent in the first year, then plus 2.7 and plus 5.3 percent',
+`${T(20,30,'Delhivery x Ecom Express','font-weight="600"')}${T(20,80,'FY27E EPS accretion +2.7%')}${grow(20,90,210,30,'var(--acc)',.2)}${T(20,160,'FY28E EPS accretion +5.3%')}${grow(20,170,412,30,'var(--acc)',.8)}${fadeT(20,238,'Year one is dilutive on integration cost',1.8,'opacity="0"')}`)});
+VIS.lbo=()=>({html:svgW('LBO model: 21.7 percent IRR in the base case and 6.7 percent in the downside case',
+`${T(20,30,'TCI Express take-private (hypothetical)','font-weight="600"')}${T(20,80,'Base case IRR 21.7%')}${grow(20,90,420,30,'var(--acc)',.2)}${T(20,160,'Downside IRR 6.7%')}${grow(20,170,130,30,'#c2412d',.8)}${fadeT(20,238,'2.67x money multiple in the base case',1.8,'font-weight="600"')}`)});
+
 const renderVis=(key,el)=>{const v=VIS[key]();el.innerHTML=v.html;v.init&&v.init(el)};
 
 
 const PJ=[
+['dcf','Finance','Delhivery valuation','Equity research','A three-statement model, DCF, trading comps and precedent deals. My call: SELL, fair value Rs282 against a Rs459 price. Educational work on public data, not investment advice.',[['Pitch book (PDF)','Delhivery_Pitch_Book.pdf'],['1-page teaser','Delhivery_Teaser.pdf'],['Excel model','Delhivery_Valuation_Model.xlsx']]],
+['merger','Finance','Delhivery x Ecom Express','Merger model','The real 2025 deal, re-underwritten: synergies, accretion and dilution, breakeven margin and NPV. Dilutive in year one, +2.7% EPS in FY27E. Educational work on public data, not investment advice.',[['Deal pitch book (PDF)','Deal_Pitch_Book_Merger_and_LBO.pdf'],['Excel model','Delhivery_Ecom_Merger_Model.xlsx']]],
+['lbo','Finance','TCI Express buyout','LBO model','A hypothetical private equity take-private at a 30% premium: 21.7% IRR in the base case, 6.7% in the downside. Educational work on public data, not investment advice.',[['Deal pitch book (PDF)','Deal_Pitch_Book_Merger_and_LBO.pdf'],['Excel model','TCI_Express_LBO_Model.xlsx']]],
 ['plum','Product','Plum Insurance','Why patients cancel','I traced 14% cancellations and 5% no-shows in the consultation funnel back to their causes, then proposed five levers projected to bring no-shows down to 1%.','2deb5b4915d78084bcb0c5ea171cb6cc'],
 ['sobriety','Product','Driver sobriety checks','Designing the rollout','A risk-scored check before each trip is assigned, enforcement that tightens by tier, and a four-phase rollout where each phase opens only once check completion reaches 95%.','2fab5b4915d780b0914bd622dd5304d1'],
 ['bpcl','Finance','Valuing BPCL','DCF, DDM and CAPM','A DCF with depreciation and tax treatment, CAPM using Nifty returns since 2000, and a library of key ratios, all applied to BPCL.','254b5b4915d78079b92de1d411f56cd3'],
@@ -772,7 +782,7 @@ const closeWin=()=>{if(win.hidden)return;win.hidden=true;$('wb').innerHTML='';do
 $('wx').addEventListener('click',closeWin);win.querySelector('.scrim').addEventListener('click',closeWin);
 addEventListener('keydown',e=>{if(!win.hidden&&e.key==='Escape')closeWin()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PJ[+b.dataset.p];
-openWin(`<div class="lane">${p[1]} · ${p[3]}</div><h3 id="wt">${p[2]}</h3><div class="vz" id="wvz"></div><p>${p[4]}</p><a class="go" href="${NO+p[5]}" target="_blank" rel="noopener">Read the full case on Notion ↗</a>`,b,false,()=>renderVis(p[0],$('wvz')))});
+openWin(`<div class="lane">${p[1]} · ${p[3]}</div><h3 id="wt">${p[2]}</h3><div class="vz" id="wvz"></div><p>${p[4]}</p>${Array.isArray(p[5])?p[5].map(f=>`<a class="go" href="projects/${f[1]}" target="_blank" rel="noopener">${f[0]} ↗</a>`).join(' '):`<a class="go" href="${NO+p[5]}" target="_blank" rel="noopener">Read the full case on Notion ↗</a>`}`,b,false,()=>renderVis(p[0],$('wvz')))});
 
 /* ======================= MOVES ======================= */
 const XP=[
